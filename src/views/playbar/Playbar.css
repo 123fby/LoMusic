@@ -1,0 +1,22 @@
+.player-bar {
+  grid-area: player; 
+  border: 2px solid rgb(246, 173, 198);
+  border-top: none;
+  border-bottom: none;
+  display: flex; 
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+}
+.player-bar__display {
+  background-image: url("../assets/hero.png");
+  background-size: cover;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: start;
+  flex-direction: row;
+}
+.player-bar__play {
+  background-color:inherit;
+}

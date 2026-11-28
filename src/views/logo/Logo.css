@@ -1,0 +1,43 @@
+.logo {
+    display: flex;
+    transition: all 0.4s;
+    font-size: 30px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #d05a76;
+    border: 2px solid rgb(246, 173, 198);
+    border-right: none;
+    border-bottom: none;
+    text-shadow:
+        1px 1px 2px rgb(235, 19, 152),
+        0 0 1em rgb(247, 35, 236),
+        0 0 0.2em rgb(145, 97, 177);
+    justify-content: center;
+    transition: all 0.4s ease-in-out;
+}
+
+.logo:not(:active) {
+    background-color: transparent;
+    color: rgb(246, 173, 198);
+}
+
+.logo:active {
+    background-color: rgb(246, 173, 198);
+    color: white;
+    box-shadow: 0 2px 8px rgba(246, 173, 198, 0.4);
+
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    color: #a03248;
+    text-shadow:
+        0 0 2px white;
+    box-shadow:
+        -3px -15px 20px #ffffff,
+        -3px -10px 10px #ffffff,
+        -10px 0px 15px #ffffff,
+        5px 15px 15px rgba(0, 0, 0, 0.3);
+}

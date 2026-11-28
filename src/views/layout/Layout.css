@@ -1,0 +1,14 @@
+.app-layout {
+  display: grid;
+  height: 100vh; 
+  grid-template-columns: 200px 1fr; 
+  grid-template-rows: 60px 1fr 150px; 
+  grid-template-areas: 
+    "logo  navigation "   
+    "sidebar content"  
+    "sidebar  player";  
+  inset: 0;
+  width: 100%;
+  background: rgb(254, 223, 225);
+  background: radial-gradient(100% 100% at 50% 50%, #fff 10%, rgb(255, 183, 197) 100%);
+}

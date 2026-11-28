@@ -1,0 +1,200 @@
+
+/* ========================================
+   1. 全局设计变量（Design Tokens）
+   ======================================== */
+
+:root {
+    /* ---------- 颜色 ---------- */
+
+    /* 页面背景 */
+    --color-background: #FFF8FB;
+    --color-surface: #FFFFFF;
+    --color-surface-secondary: #FFF0F5;
+
+    /* 主题色 */
+    --color-primary: #E8A6BD;
+    --color-primary-hover: #DB8EAA;
+    --color-primary-active: #CC7897;
+    --color-pink:rgb(246, 173, 198);
+
+    /* 辅助色 */
+    --color-secondary: #F5DCE5;
+    --color-accent: #F2B8CC;
+
+    /* 文字 */
+    --color-text: #59434D;
+    --color-text-secondary: #927783;
+    --color-text-muted: #B99EAA;
+    --color-text-inverse: #FFFFFF;
+
+    /* 边框与分割线 */
+    --color-border: #F0DDE5;
+    --color-divider: #F6EAF0;
+
+    /* 状态颜色 */
+    --color-success: #78B89A;
+    --color-warning: #E8B96D;
+    --color-error: #D97886;
+
+
+    /* ---------- 字体 ---------- */
+
+    --font-family:
+        "Kaiw5-gb5-2"
+        "Inter",
+        "Microsoft YaHei",
+        "PingFang SC",
+        "sans-serif";
+
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-md: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 32px;
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+
+
+    /* ---------- 间距 ---------- */
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+
+
+    /* ---------- 圆角 ---------- */
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+
+    /* ---------- 阴影 ---------- */
+
+    --shadow-sm: 0 2px 6px rgba(100, 60, 80, 0.06);
+    --shadow-md: 0 4px 12px rgba(100, 60, 80, 0.10);
+    --shadow-lg: 0 8px 24px rgba(100, 60, 80, 0.14);
+
+
+    /* ---------- 动画 ---------- */
+
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 400ms ease;
+
+
+    /* ---------- 布局 ---------- */
+
+    --content-max-width: 1440px;
+    --header-height: 64px;
+    --playbar-height: 80px;
+}
+
+
+/* ========================================
+   2. 全局基础设置
+   ======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    color: var(--color-text);
+    background-color: var(--color-background);
+
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+
+    background-color: var(--color-background);
+    color: var(--color-text);
+    /* overflow: hidden; */
+}
+
+
+/* ========================================
+   3. 常用元素初始化
+   ======================================== */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+ul,
+ol {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+
+/* ========================================
+   4. React 根节点
+   ======================================== */
+
+#root {
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+
+/* ========================================
+   5. 全局辅助类
+   ======================================== */
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+.surface {
+    background-color: var(--color-surface);
+}
+
+.rounded {
+    border-radius: var(--radius-md);
+}
+@font-face {
+    font-family: 'Kaiw5-gb5-2';
+    src:url("./assets/fonts/Kaiw5-gb5-2.ttf") format("truetype");
+}

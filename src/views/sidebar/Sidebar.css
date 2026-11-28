@@ -1,0 +1,94 @@
+.sidebar {
+  grid-area: sidebar; 
+  display: flex;
+  flex-direction: column;
+  border:2px solid rgb(246, 173, 198);
+  border-top :none;
+  border-right:none;
+}
+.sidebar>ul{
+    list-style: none;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 150px;
+    padding: 0;
+    margin: 30;
+}
+.nav-link{
+    margin-top:5px;
+    width:120px;
+    height:50px;
+    display: flex;
+    border-style:solid;
+    border-radius: 50px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    font-size: 20px;
+    color:#d05a76;
+    text-shadow:
+        0 0 1px  rgb(193, 22, 116),
+        0 0 2px rgba(255, 255, 255, 0.8),
+        1px 1px 1px rgba(98, 23, 196, 0.7);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease-in-out;
+    user-select: none;
+}
+.nav-link:not(:active){
+    background-color:transparent;
+    color: rgb(246, 173, 198);
+    border:2px solid rgb(246, 173, 198);
+}
+.nav-link:active{
+    background-color: rgb(246, 173, 198);
+    color:white;
+    box-shadow: 0 2px 8px rgba(246, 173, 198, 0.4);
+    
+}
+.nav-link:hover {
+  transform: scale(1.1); 
+  border:1px solid rgba(255, 255, 255, 0.8);
+  color:#a03248;
+  text-shadow:
+    0 0 2px  white;
+  box-shadow:
+    -3px -15px 20px #ffffff,
+    -3px -10px 10px #ffffff,
+    -10px 0px 15px #ffffff,
+    5px 15px 15px rgba(0, 0, 0, 0.3);
+}
+.sidebar-beneath{
+    margin-top: auto;
+    height:150px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+.beneath-image{
+    border-radius: 50%;
+    height: 80px;
+    width:80px;
+    object-fit: cover;
+    object-position: 50% 10%;
+    cursor: pointer;
+    animation: spin 5s linear infinite;
+    transition: all 0.4s ease-in-out;
+    animation-play-state: paused;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.beneath-image-wrapper:hover{
+    transform: scale(1.5);
+}
+.beneath-image-wrapper:hover .beneath-image{
+    animation-play-state: running;
+}
+.beneath-image-wrapper{
+    cursor: pointer;
+    transition: all 0.4s ease-in-out;
+}

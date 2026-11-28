@@ -1,0 +1,8 @@
+
+.content {
+  grid-area: content; 
+  display: flex;
+  flex-direction: column;
+  padding: 20px; 
+  border: 2px solid rgb(246, 173, 198);
+}
