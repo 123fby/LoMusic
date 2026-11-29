@@ -3,7 +3,7 @@ import { AnimeSearchModel } from "./search/animesearch";
 import { MusicSearchModel } from "./search/musicsearch";
 export class SearchModel {
   private static searches: Array<Search> = [];
-  private static addSearch(search: Search): void {
+  private static async addSearch(search: Search): Promise<void> {
   SearchModel.searches = SearchModel.searches.filter(
     (history) =>
       !(
@@ -12,21 +12,30 @@ export class SearchModel {
       ),
   );
   if (SearchModel.searches.length >= 4) {
-    SearchModel.remove();
+    SearchModel.removeH();
+  }
+  const __t= search.anime;
+  if((await __t).length===0){
+    console.log("addSearch anime: ",search.anime);
+    throw new Error("Cannot add search with error search result");
   }
   SearchModel.searches.push(search);
 }
-  private static remove(): void {
+  private static removeH(): void {
     SearchModel.searches = SearchModel.searches.slice(1);
   }
-  public static makeSearch(search: string, searchtype: searchtype): void {
+  public static async makeSearch(search: string, searchtype: searchtype): Promise<void> {
+      if(search.length === 0) {
+        console.log(SearchModel.searches);
+        throw new Error("Search cannot be empty");
+    }
     let newSearch: Search;
     switch (searchtype) {
       case "animename":
         newSearch = {
           name: search,
           searchtype: "animename",
-          anime: SearchModel.searchMusic("animename", search),
+          anime: SearchModel.searchMusic("animename", search) ,
         };
         break;
 
@@ -41,8 +50,8 @@ export class SearchModel {
       default:
         throw new Error(`不支持的搜索类型：${searchtype}`);
     }
-    SearchModel.addSearch(newSearch);
-    console.log(SearchModel.searches);
+    await SearchModel.addSearch(newSearch);
+    console.log("makeSearch func :",SearchModel.searches);
   }
   public static getSearches(): Array<Search> {
     return SearchModel.searches;
@@ -50,7 +59,6 @@ export class SearchModel {
   public static getCurrentSearch(): Search {
     return SearchModel.searches[SearchModel.searches.length - 1];
   }
-
   public static searchMusic(
     searchtype: "animename",
     search: string,
@@ -78,7 +86,7 @@ export class SearchModel {
   public static async getAudioUrl(): Promise<string> {
     const searchtype = SearchModel.getSearchType();
     const Model = SearchModel.dispatch(searchtype);
-    return await Model.getVedioUrl(SearchModel);
+    return await Model.getAudioUrl(SearchModel);
   }
   public static async getImageUrl(): Promise<string> {
     const searchtype = SearchModel.getSearchType();
@@ -86,9 +94,24 @@ export class SearchModel {
     console.log("Model: "+Model.toString());
     return await Model.getImageUrl(SearchModel);
   }
+  public static async getTitle(): Promise<string> {
+    const searchtype = SearchModel.getSearchType();
+    const Model = SearchModel.dispatch(searchtype);
+    return await Model.getTitle(SearchModel);
+  }
   private static getSearchType(): Search["searchtype"] {
     const type = SearchModel.getCurrentSearch();
     return type.searchtype;
+  }
+  public static async changeAudioUrl(direct:boolean): Promise<void> {
+    switch (direct) {
+      case false:
+         AnimeSearchModel.changeAudioUrl(-1);
+         break;
+      case true:
+        AnimeSearchModel.changeAudioUrl(1);
+        break;
+    }
   }
   private static dispatch(
     searchtype: Search["searchtype"] | searchtype,

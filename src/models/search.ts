@@ -40,6 +40,18 @@ export const animesearchtemplate: string = `query SearchAnime($query: String!) {
     }
   }
 }`;
+export const __animeSearchtemplate:string=`
+query ($search: String) {
+    Media(search: $search, type: ANIME ) {
+      id
+      title {
+        native
+        romaji
+        english
+      }
+    }
+}
+`;
 export const musicsearchtemplate: string = `query Search($query: String!) {
   songPagination(titleRomaji: $query, first: 5) {
     data {

@@ -9,7 +9,7 @@ import { useLocation } from "react-router";
 import { SearchModel } from "@/viewmodles/search";
 import { MusicRouter } from "@/viewmodles/musicrouter";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-// import {useState} from "react";
+
 function NavContent() {
   const location = useLocation();
   // oxlint-disable-next-line no-unused-vars
@@ -29,14 +29,19 @@ function NavContent() {
 export default NavContent;
 function Page0() {
   const location = useLocation();
+  const [musicName, setMusicName] = useState<string>("Uchiage Hanabi");
   const [animeImage, setAnimeImage] = useState<string>(miku);
+  const [changeCount, setChangeCount] = useState(0);
+  const [captions, setCaptions] = useState<string>(Caption[0]);
   useEffect(() => {
+    //更换封面
     let cancelled = false;
     async function loadImage() {
       try {
         const imageurl = await SearchModel.getImageUrl();
-
         if (!cancelled) {
+          setCaptions(Caption[Math.floor(Math.random() * Caption.length)]);
+          setMusicName(await SearchModel.getTitle());
           setAnimeImage(imageurl);
         }
       } catch (error) {
@@ -49,12 +54,21 @@ function Page0() {
     return () => {
       cancelled = true;
     };
-  }, [location]);
+  }, [location, changeCount]);
+
   return (
     <>
       <div className="page0">
-        <ChevronLeft className="page0-chevron" />
-        <div className="page0-center-left"></div>
+        <ChevronLeft
+          className="page0-chevron"
+          onClick={async () => {
+            await MusicRouter.changeMusicLeft();
+            setChangeCount((count) => count + 1);
+            setMusicName(await SearchModel.getTitle());
+            console.log("NavContent.tsx: ",await SearchModel.getTitle());
+          }}
+        />
+        <div className="page0-center-left">{musicName}</div>
         <div className="page0-center">
           <img
             src={animeImage}
@@ -67,8 +81,16 @@ function Page0() {
             }}
           />
         </div>
-        <div className="page0-center-right">{Caption[0]}</div>
-        <ChevronRight className="page0-chevron" />
+        <div className="page0-center-right">{captions}</div>
+        <ChevronRight
+          className="page0-chevron"
+          onClick={async () => {
+            await MusicRouter.changeMusicRight();
+            setChangeCount((count) => count + 1);
+            setMusicName(await SearchModel.getTitle());
+            console.log("NavContent.tsx: ",await SearchModel.getTitle());
+          }}
+        />
       </div>
     </>
   );

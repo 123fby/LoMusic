@@ -15,6 +15,9 @@ export class MusicSearchModel {
         variables: { query: search },
       }),
     });
+    if (!response.ok) {
+      throw new Error("name not found: "+search);
+    }
     const json = await response.json();
     return json.data.songPagination.data;
   }
@@ -25,7 +28,7 @@ export class MusicSearchModel {
   }
   public static async getAudioUrl(cls: typeof SearchModel): Promise<string> {
     const currentSearch = cls.getCurrentSearch();
-    console.log("currentSearch: " + currentSearch);
+    console.log("currentSearch: " , currentSearch);
     const data = await currentSearch.anime;
     return data[1].animethemes[0].animethemeentries[0].videos["nodes"][0][
       "audio"

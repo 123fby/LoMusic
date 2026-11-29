@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { SearchModel } from "@/viewmodles/search";
 import { useState, useRef, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
+
 function Navigation() {
   const [search, setSearch] = useState("");
   return (
@@ -29,9 +30,9 @@ function Nav({
 }) {
   const navigate = useNavigate();
   const [isHistory, setIsHistory] = useState<boolean>(false);
-  const [searchmodel, setsearchmodel] = useState<string>("音乐名模式");
-  const [ischanged, setischanged] = useState<boolean>(false);
-  const [searchtype, setsearchtype] = useState<searchtype>("musicname");
+  const [searchmodel, setsearchmodel] = useState<string>("动漫名模式");
+  const [ischanged, setischanged] = useState<boolean>(true);
+  const [searchtype, setsearchtype] = useState<searchtype>("animename");
   const boxRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -58,7 +59,7 @@ function Nav({
         />
 
         <AnimatePresence>
-          {isHistory && (
+          {isHistory&& (
             <SearchHistories key="search-histories" setSearch={setSearch} />
           )}
         </AnimatePresence>
@@ -67,7 +68,7 @@ function Nav({
         type="submit"
         className="search_button"
         onClick={async () => {
-          SearchModel.makeSearch(search, searchtype);
+          await SearchModel.makeSearch(search, searchtype);
           console.log("searchType: " + searchtype);
           navigate("/app/navcontent", { state: { search: search } });
         }}

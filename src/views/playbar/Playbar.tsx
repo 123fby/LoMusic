@@ -8,7 +8,7 @@ function Playbar() {
     const audioRef = useRef<HTMLAudioElement>(null);
     const [music, setMusic] = useState<string>("https://a.animethemes.moe/UchiageHanabi-ED1.ogg");
     MusicRouter.register("musicurl",setMusic);
-    console.log(music);
+    console.log("Playbar: ",music);
     return(
         <>
     <footer className="player-bar">
