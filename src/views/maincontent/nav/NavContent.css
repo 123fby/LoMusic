@@ -92,3 +92,24 @@
     transform: translate(-50%, -50%);
   }
 }
+.displaycard{
+    margin-top: 100px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex :1;
+}
+
+.displaycard-chevron {
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    color: #d83ca4;
+}
+
+.displaycard-chevron:focus-visible {
+    outline: 2px solid var(--color-pink);
+    outline-offset: 4px;
+    border-radius: 10px;
+}

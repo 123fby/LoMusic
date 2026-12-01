@@ -1,0 +1,17 @@
+.border-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.border-star-position {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.border-star {
+    display: block;
+    color: #d83ca4;
+    filter: drop-shadow(0 0 5px rgba(199, 26, 153, 0.6));
+}

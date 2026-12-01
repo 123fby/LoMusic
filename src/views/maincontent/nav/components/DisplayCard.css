@@ -1,22 +1,16 @@
-.page0{
-    margin-top: 100px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    flex :1;
-}
-.page0-chevron{
+
+.displaycard-chevron{
     width: 80px;
     height: 80px;
     cursor: pointer;
+    color:#d83ca4;
 }
-.page0-chevron:focus-visible{
+.displaycard-chevron:focus-visible{
     outline: 2px solid var(--color-pink);
     outline-offset: 4px;
     border-radius: 10px;
 }
-.page0-center{
+.displaycard-center{
 
     border: 1px solid red;
     height: 500px;
@@ -25,7 +19,7 @@
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0,0,0,0.5);
 }
-.page0-center-left{
+.displaycard-center-left{
  border: 1px solid red;
     height: 500px;
     width: 400px;
@@ -44,7 +38,7 @@
         -2px -2px 2px rgba(6, 20, 82, 0.5),
         3px 3px 5px rgba(6, 51, 80, 0.5);
 }
-.page0-center-right{
+.displaycard-center-right{
     border: 1px solid red;
     height: 500px;
     width: 400px;
@@ -64,7 +58,7 @@
         -2px -2px 2px rgba(6, 20, 82, 0.5),
         3px 3px 5px rgba(6, 51, 80, 0.5);
 }
-.page0-center-img{
+.displaycard-center-img{
     width: 100%;
     height: 100%;
     border-radius: 10px;
@@ -72,26 +66,9 @@
     cursor: pointer;
 }
 
-.page0-center,
-.page0-center-left,
-.page0-center-right {
+.displaycard-center,
+.displaycard-center-left,
+.displaycard-center-right {
     position: relative;
 }
 
-.border-stars {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.border-star-position {
-    position: absolute;
-    transform: translate(-50%, -50%);
-}
-
-.border-star {
-    display: block;
-    color: #d83ca4;
-    filter: drop-shadow(0 0 5px rgba(199, 26, 153, 0.6));
-}
