@@ -1,0 +1,64 @@
+.introduce{
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex:1;
+    flex-direction: column;
+    background-color:inherit;
+    align-items: center;
+    justify-items: center;
+}
+.introduce > h1{
+    color: #e0f2ff;
+    text-shadow: 0 0 8px rgba(163, 210, 255, 0.3), 3px 5px 7px rgba(24, 39, 65, 0.5);
+    font-size: 50px; /* “介绍”标题字号，修改这里调整标题大小。 */
+}
+/* 旧版描述区域，当前组件未使用；保留供参考。
+.describe{
+    width: 80%;
+    font-size: 30px;
+    color: black;
+    text-align: center;
+}
+*/
+
+/* 仅介绍页的歌词测试区域，不影响外部布局。 */
+.introduce-lyrics-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: clamp(360px, 100vh, 560px);
+    /* 模拟歌词字号：最小 24px，随窗口宽度按 1.6vw 缩放，最大 48px。
+       想整体放大／缩小，可调整这三个值；固定字号可改成 font-size: 48px。 */
+    font-size: clamp(24px, 1.6vw, 48px);
+    color: #e0f2ff;
+    text-shadow:
+        0 0 8px rgba(163, 210, 255, 0.3),
+        1px 2px 3px rgba(24, 39, 65, 0.45),
+        4px 7px 8px rgba(24, 39, 65, 0.35);
+}
+.introduce-lyric-position {
+    position: absolute;
+    width: 60%;
+    text-align: center;
+    pointer-events: none;
+}
+.introduce-lyric-anchor {
+    transform: translate(-50%, -50%);
+}
+.introduce-lyric-text {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* 视频仅作当前介绍页背景，不占布局空间，也不接收鼠标点击。 */
+.introduce-background-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    pointer-events: none;
+}
