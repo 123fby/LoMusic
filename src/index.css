@@ -12,6 +12,7 @@
     --color-surface-secondary: #FFF0F5;
 
     /* 主题色 */
+    --color-theme:rgb(157, 200, 230);
     --color-primary: #E8A6BD;
     --color-primary-hover: #DB8EAA;
     --color-primary-active: #CC7897;

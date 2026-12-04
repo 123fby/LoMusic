@@ -1,28 +1,52 @@
 import { useState, useEffect } from "react";
 import "./Introduce.css";
-import palanaVideo from "@/assets/images/palana.mp4";
 import { motion, useReducedMotion } from "motion/react";
+import { Sparkle } from "lucide-react";
 
 export default function Introduce() {
   return (
     <>
       <div className="introduce">
-        <video
-          className="introduce-background-video"
-          src={palanaVideo}
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-          tabIndex={-1}
-        />
+        <StageDecoration />
         <h1>介绍</h1>
         <Descripition />
       </div>
     </>
   );
 }
+// 固定的外围星点：不随歌词换位重新生成，不干扰阅读和点击。
+const stageStars = [
+  { left: "9%", top: "21%", size: 13, delay: 0 },
+  { left: "86%", top: "16%", size: 18, delay: 1.1 },
+  { left: "17%", top: "61%", size: 10, delay: 2.3 },
+  { left: "91%", top: "54%", size: 12, delay: 0.7 },
+  { left: "28%", top: "87%", size: 15, delay: 1.8 },
+  { left: "78%", top: "83%", size: 10, delay: 3 },
+  { left: "64%", top: "10%", size: 9, delay: 2.6 },
+];
+
+function StageDecoration() {
+  return (
+    <div className="introduce-decoration" aria-hidden="true">
+      <div className="introduce-glow introduce-glow-blue" />
+      <div className="introduce-glow introduce-glow-violet" />
+      {stageStars.map((star, index) => (
+        <span
+          key={index}
+          className="introduce-star"
+          style={{
+            left: star.left,
+            top: star.top,
+            animationDelay: `${star.delay}s`,
+          }}
+        >
+          <Sparkle size={star.size} strokeWidth={1.3} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
 const sentences = [
   "这是一个音乐播放器，",
   "使用 React 框架开发，",
@@ -62,24 +86,39 @@ type LyricItem = {
   phase: "waiting" | "entering" | "holding" | "exiting";
   readyAt: number;
 };
-type LyricQueue = { items: LyricItem[]; nextId: number; nextEntranceAt: number };
+type LyricQueue = {
+  items: LyricItem[];
+  nextId: number;
+  nextEntranceAt: number;
+};
 
 // 根据实际时间推进阶段；离场期间预留目标位置，避免两句同时进入。
 function advanceQueue(queue: LyricQueue, now: number): LyricQueue {
   let changed = false;
   const items: LyricItem[] = [];
   for (const item of queue.items) {
-    if (now < item.readyAt || item.phase === "holding" || item.phase === "waiting") {
+    if (
+      now < item.readyAt ||
+      item.phase === "holding" ||
+      item.phase === "waiting"
+    ) {
       items.push(item);
     } else if (item.phase === "entering") {
       changed = true;
-      items.push({ ...item, phase: "holding",
-        readyAt: now + lyricPositions[item.position].stay * 1000 });
+      items.push({
+        ...item,
+        phase: "holding",
+        readyAt: now + lyricPositions[item.position].stay * 1000,
+      });
     } else {
       changed = true;
       if (item.position < lyricPositions.length - 1) {
-        items.push({ ...item, position: item.position + 1, phase: "waiting",
-          readyAt: now });
+        items.push({
+          ...item,
+          position: item.position + 1,
+          phase: "waiting",
+          readyAt: now,
+        });
       }
     }
   }
@@ -91,19 +130,30 @@ function advanceQueue(queue: LyricQueue, now: number): LyricQueue {
     const item = items[index];
     if (item.phase !== "holding" || now < item.readyAt) continue;
     const target = position + 1;
-    const occupied = items.some((other) =>
-      other.position === target ||
-      (other.phase === "exiting" && other.position + 1 === target));
+    const occupied = items.some(
+      (other) =>
+        other.position === target ||
+        (other.phase === "exiting" && other.position + 1 === target),
+    );
     if (target < lyricPositions.length && occupied) continue;
     changed = true;
-    items[index] = { ...item, phase: "exiting", readyAt: now + exitDuration * 1000 };
+    items[index] = {
+      ...item,
+      phase: "exiting",
+      readyAt: now + exitDuration * 1000,
+    };
   }
 
   let nextId = queue.nextId;
   if (!items.some((item) => item.position === 0)) {
     changed = true;
-    items.push({ id: nextId, sentenceIndex: nextId % sentences.length,
-      position: 0, phase: "waiting", readyAt: now });
+    items.push({
+      id: nextId,
+      sentenceIndex: nextId % sentences.length,
+      position: 0,
+      phase: "waiting",
+      readyAt: now,
+    });
     nextId++;
   }
   // 空位先被待入场的句子预留；每次只放行一句，优先让旧句向上推进。
@@ -115,8 +165,11 @@ function advanceQueue(queue: LyricQueue, now: number): LyricQueue {
     if (candidate) {
       changed = true;
       const index = items.findIndex((item) => item.id === candidate.id);
-      items[index] = { ...candidate, phase: "entering",
-        readyAt: now + arrivalDuration * 1000 };
+      items[index] = {
+        ...candidate,
+        phase: "entering",
+        readyAt: now + arrivalDuration * 1000,
+      };
       nextEntranceAt = now + entranceGap * 1000;
     }
   }
@@ -125,11 +178,16 @@ function advanceQueue(queue: LyricQueue, now: number): LyricQueue {
 
 function Descripition() {
   const reduceMotion = useReducedMotion();
-  const [queue, setQueue] = useState<LyricQueue>({ items: [], nextId: 0, nextEntranceAt: 0 });
+  const [queue, setQueue] = useState<LyricQueue>({
+    items: [],
+    nextId: 0,
+    nextEntranceAt: 0,
+  });
 
   useEffect(() => {
     if (reduceMotion) return;
-    const tick = () => setQueue((previous) => advanceQueue(previous, performance.now()));
+    const tick = () =>
+      setQueue((previous) => advanceQueue(previous, performance.now()));
     tick();
     const timer = setInterval(tick, 50);
     return () => clearInterval(timer);
@@ -137,8 +195,13 @@ function Descripition() {
 
   // 减少动画时静态展示三句，不持续播放位移与回弹。
   const items: LyricItem[] = reduceMotion
-    ? lyricPositions.map((_, position) => ({ id: position, sentenceIndex: position,
-        position, phase: "holding", readyAt: 0 }))
+    ? lyricPositions.map((_, position) => ({
+        id: position,
+        sentenceIndex: position,
+        position,
+        phase: "holding",
+        readyAt: 0,
+      }))
     : queue.items;
 
   return (
@@ -151,7 +214,8 @@ function Descripition() {
           x: Math.sign(parseFloat(to.left) - parseFloat(from.left)) * 10,
           y: Math.sign(parseFloat(to.top) - parseFloat(from.top)) * 6,
         });
-        const arrival = item.position === 0 ? { x: 0, y: -6 } : offset(previous, position);
+        const arrival =
+          item.position === 0 ? { x: 0, y: -6 } : offset(previous, position);
         const departure = next ? offset(position, next) : { x: -6, y: -8 };
         const exiting = item.phase === "exiting";
         const waiting = item.phase === "waiting";
@@ -159,30 +223,52 @@ function Descripition() {
         return (
           <motion.div
             key={`${item.id}:${item.position}`}
-            initial={{ opacity: reduceMotion ? 1 : 0,
-              x: reduceMotion ? 0 : -arrival.x, y: reduceMotion ? 0 : -arrival.y }}
-            animate={{ opacity: exiting || waiting ? 0 : 1,
+            initial={{
+              opacity: reduceMotion ? 1 : 0,
+              x: reduceMotion ? 0 : -arrival.x,
+              y: reduceMotion ? 0 : -arrival.y,
+            }}
+            animate={{
+              opacity: exiting || waiting ? 0 : 1,
               x: exiting ? departure.x : waiting ? -arrival.x : 0,
-              y: exiting ? departure.y : waiting ? -arrival.y : 0 }}
-            transition={{ duration: reduceMotion ? 0 : exiting ? exitDuration : enterDuration,
-              ease: "easeInOut" }}
+              y: exiting ? departure.y : waiting ? -arrival.y : 0,
+            }}
+            transition={{
+              duration: reduceMotion
+                ? 0
+                : exiting
+                  ? exitDuration
+                  : enterDuration,
+              ease: "easeInOut",
+            }}
             className="introduce-lyric-position"
-            style={{ left: position.left, top: position.top, visibility: waiting ? "hidden" : "visible" }}
+            style={{
+              left: position.left,
+              top: position.top,
+              visibility: waiting ? "hidden" : "visible",
+            }}
           >
             {/* 居中定位、轻移与果冻形变分层，不改变外部布局。 */}
             <div className="introduce-lyric-anchor">
               <motion.div
                 key={waiting ? "waiting" : "visible"}
                 initial={{ scaleX: 1, scaleY: 1, rotate: 0 }}
-                animate={reduceMotion || waiting
-                  ? { scaleX: 1, scaleY: 1, rotate: 0 }
-                  : { scaleX: [1, 1.065, 0.96, 1.02, 1],
-                      scaleY: [1, 0.94, 1.04, 0.98, 1],
-                      rotate: [0, 1.2, -0.8, 0.35, 0] }}
-                transition={{ duration: reduceMotion ? 0 : jellyDuration,
+                animate={
+                  reduceMotion || waiting
+                    ? { scaleX: 1, scaleY: 1, rotate: 0 }
+                    : {
+                        scaleX: [1, 1.065, 0.96, 1.02, 1],
+                        scaleY: [1, 0.94, 1.04, 0.98, 1],
+                        rotate: [0, 1.2, -0.8, 0.35, 0],
+                      }
+                }
+                transition={{
+                  duration: reduceMotion ? 0 : jellyDuration,
                   delay: reduceMotion ? 0 : jellyDelay,
-                  times: [0, 0.25, 0.5, 0.75, 1], ease: "easeInOut" }}
-                className="introduce-lyric-text"
+                  times: [0, 0.25, 0.5, 0.75, 1],
+                  ease: "easeInOut",
+                }}
+                className={`introduce-lyric-text introduce-lyric-text-${position.name}`}
               >
                 {sentences[item.sentenceIndex]}
               </motion.div>

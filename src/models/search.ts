@@ -9,14 +9,16 @@ export interface MusicSearch {
   anime: Promise<Music[]>;
 }
 export type Search = AnimeSearch | MusicSearch;
-export type searchtype = "animename"|"musicname";
+export type searchtype = "animename" | "musicname";
 export const animesearchtemplate: string = `query SearchAnime($query: String!) {
   search(search: $query) {
     anime {
       slug
-      title { romaji }
+      title {
+        romaji
+      }
       images {
-        nodes{
+        nodes {
           link
           facet
         }
@@ -24,14 +26,27 @@ export const animesearchtemplate: string = `query SearchAnime($query: String!) {
       animethemes {
         sequence
         type
-        song { title { romaji } }
+        song {
+          title {
+            romaji
+            native
+          }
+          performances {
+            artist {
+              name {
+                main
+                native
+              }
+            }
+          }
+        }
         animethemeentries {
           videos {
-            nodes {          
+            nodes {
               basename
               link
               audio {
-                link         
+                link
               }
             }
           }
@@ -40,7 +55,7 @@ export const animesearchtemplate: string = `query SearchAnime($query: String!) {
     }
   }
 }`;
-export const __animeSearchtemplate:string=`
+export const __animeSearchtemplate: string = `
 query ($search: String) {
     Media(search: $search, type: ANIME ) {
       id
@@ -55,8 +70,17 @@ query ($search: String) {
 export const musicsearchtemplate: string = `query Search($query: String!) {
   songPagination(titleRomaji: $query, first: 5) {
     data {
+      performances {
+        artist {
+          name {
+            main
+            native
+          }
+        }
+      }
       title {
         romaji
+        native
       }
       animethemes {
         anime {
@@ -84,8 +108,15 @@ export const musicsearchtemplate: string = `query Search($query: String!) {
     }
   }
 }`;
-  
-
+export interface SongPerformance {
+  artist: {
+    name: LyricsArtist;
+  };
+}
+export interface LyricsArtist{
+  main:string;
+  native:string|null;
+}
 export interface Anime {
   slug: string;
   title: AnimeTitle;
@@ -97,6 +128,7 @@ export interface Anime {
 
 export interface AnimeTitle {
   romaji: string;
+  native?: string;
 }
 
 export interface AnimeImageslink {
@@ -109,6 +141,7 @@ export interface AnimeTheme {
   type: string;
   song: {
     title: AnimeTitle;
+    performances: SongPerformance[];
   };
   animethemeentries: AnimeThemeEntry[];
 }
@@ -127,15 +160,16 @@ export interface AnimeNode {
   };
 }
 
-
 export interface Music {
   // 歌曲标题
   title: MusicTitle;
   animethemes: MusicTheme[];
+  performances: SongPerformance[];
 }
 
 export interface MusicTitle {
   romaji: string;
+  native?: string;
 }
 
 export interface MusicTheme {
@@ -168,38 +202,3 @@ export interface MusicNode {
     link: string;
   };
 }
-// export interface Anime{
-//   slug?: string;
-//   title: AnimeTitle;
-//   images:{
-//     nodes:AnimeImageslink[];
-//   }
-//   animethemes: AnimeTheme[];
-  
-// }
-// export interface AnimeImageslink {
-//   link: string;
-//   facet?: string;
-// }
-// export interface AnimeTitle {
-//   romaji: string;
-// }
-// export interface AnimeTheme {
-//   sequence: string|null;
-//   type: string;
-//   song: { title: { romaji: string } };
-//   animethemeentries: AnimeThemeEntry[];
-// }
-// export interface AnimeThemeEntry {
-//   videos: {
-//     nodes:AnimeNode[];
-//   }
-// }
-// export interface AnimeNode {
-//   /** link vediourl
-//    *  audio link musicurl
-//    */
-//   basename?: string;
-//   link: string;  
-//   audio: { link: string };
-// }

@@ -53,7 +53,7 @@ function DisplayCard({
         const musicName = await SearchModel.getTitle();
         if (!cancelled) {
           setDisplay({
-            musicName,
+            musicName: musicName?.romaji || musicName?.native || "未知歌曲",
             animeImage: imageurl,
             captions: Caption[Math.floor(Math.random() * Caption.length)],
             key: `${location.key}:${changeCount}`,

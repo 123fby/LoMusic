@@ -6,17 +6,5 @@
   display: flex; 
   flex-direction: row;
   align-items: center;
-  justify-content: start;
-}
-.player-bar__display {
-  background-image: url("../assets/hero.png");
-  background-size: cover;
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: start;
-  flex-direction: row;
-}
-.player-bar__play {
-  background-color:inherit;
+  justify-content: center;
 }

@@ -1,0 +1,136 @@
+/* 仅当路由容器直接展示介绍页时撑满内容区，其他页面保持原布局。 */
+.content > div:has(> .lyrics) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.lyrics{
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex:1;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse at 40% 42%, rgba(82, 99, 150, 0.25), transparent 72%),
+        linear-gradient(155deg, #7c9bc5 0%, #a29dc5 42%, #c5aacb 70%, #e8c1d3 100%);
+    align-items: center;
+    justify-items: center;
+}
+.lyrics > h1{
+    position: relative;
+    color: #e0f2ff;
+    text-shadow: 0 0 8px rgba(163, 210, 255, 0.3), 3px 5px 7px rgba(24, 39, 65, 0.5);
+    font-size: 50px; /* “介绍”标题字号，修改这里调整标题大小。 */
+}
+/* 旧版描述区域，当前组件未使用；保留供参考。
+.describe{
+    width: 80%;
+    font-size: 30px;
+    color: black;
+    text-align: center;
+}
+*/
+
+/* 仅介绍页的歌词测试区域，不影响外部布局。 */
+.lyrics-lyrics-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: clamp(360px, 100vh, 560px);
+    /* 模拟歌词字号：最小 24px，随窗口宽度按 1.6vw 缩放，最大 48px。
+       想整体放大／缩小，可调整这三个值；固定字号可改成 font-size: 48px。 */
+    font-size: clamp(24px, 1.6vw, 48px);
+    color: #e0f2ff;
+    text-shadow:
+        0 0 8px rgba(163, 210, 255, 0.3),
+        1px 2px 3px rgba(24, 39, 65, 0.45),
+        4px 7px 8px rgba(24, 39, 65, 0.35);
+}
+.lyrics-lyric-position {
+    position: absolute;
+    width: 60%;
+    text-align: center;
+    pointer-events: none;
+}
+.lyrics-lyric-anchor {
+    transform: translate(-50%, -50%);
+}
+.lyrics-lyric-text {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* 装饰层仅覆盖介绍区域，不占布局空间。 */
+.lyrics-decoration {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+}
+.lyrics-glow {
+    position: absolute;
+    width: 70%;
+    height: 75%;
+    border-radius: 50%;
+    animation: lyrics-glow-drift 20s ease-in-out infinite alternate;
+}
+.lyrics-glow-blue {
+    left: -20%;
+    top: -18%;
+    background: radial-gradient(ellipse, rgba(172, 219, 255, 0.32), transparent 68%);
+}
+.lyrics-glow-violet {
+    right: -22%;
+    bottom: -18%;
+    background: radial-gradient(ellipse, rgba(255, 214, 233, 0.4), transparent 68%);
+    animation-delay: -10s;
+}
+.lyrics-star {
+    position: absolute;
+    color: #e3f1ff;
+    opacity: 0.3;
+    filter: drop-shadow(0 0 5px rgba(204, 227, 255, 0.6));
+    animation: lyrics-star-shimmer 5s ease-in-out infinite;
+}
+.lyrics > h1::after {
+    content: "";
+    display: block;
+    width: 72%;
+    height: 1px;
+    margin: 12px auto 0;
+    background: linear-gradient(90deg, transparent, rgba(224, 242, 255, 0.7), transparent);
+    box-shadow: 0 0 8px rgba(187, 217, 255, 0.3);
+}
+/* 在原有字号上区分主次，不改变位置和队列节奏。 */
+.lyrics-lyric-text-center {
+    font-size: 1.08em;
+    color: #eff8ff;
+    text-shadow: 0 0 12px rgba(187, 220, 255, 0.38), 4px 7px 8px rgba(24, 39, 65, 0.4);
+}
+.lyrics-lyric-text-top {
+    font-size: 0.92em;
+    color: rgba(224, 242, 255, 0.68);
+}
+.lyrics-lyric-text-bottom {
+    font-size: 0.96em;
+    color: rgba(224, 242, 255, 0.84);
+}
+@keyframes lyrics-glow-drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(18px, 12px); }
+}
+@keyframes lyrics-star-shimmer {
+    0%, 100% { opacity: 0.2; transform: scale(0.85); }
+    50% { opacity: 0.65; transform: scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lyrics-glow,
+    .lyrics-star {
+        animation: none;
+    }
+}

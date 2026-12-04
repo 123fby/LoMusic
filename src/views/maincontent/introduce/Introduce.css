@@ -1,14 +1,25 @@
+/* 仅当路由容器直接展示介绍页时撑满内容区，其他页面保持原布局。 */
+.content > div:has(> .introduce) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
 .introduce{
     position: relative;
     isolation: isolate;
     display: flex;
     flex:1;
     flex-direction: column;
-    background-color:inherit;
+    background:
+        radial-gradient(ellipse at 40% 42%, rgba(82, 99, 150, 0.25), transparent 72%),
+        linear-gradient(155deg, #7c9bc5 0%, #a29dc5 42%, #c5aacb 70%, #e8c1d3 100%);
     align-items: center;
     justify-items: center;
 }
 .introduce > h1{
+    position: relative;
     color: #e0f2ff;
     text-shadow: 0 0 8px rgba(163, 210, 255, 0.3), 3px 5px 7px rgba(24, 39, 65, 0.5);
     font-size: 50px; /* “介绍”标题字号，修改这里调整标题大小。 */
@@ -52,13 +63,74 @@
 }
 
 
-/* 视频仅作当前介绍页背景，不占布局空间，也不接收鼠标点击。 */
-.introduce-background-video {
+/* 装饰层仅覆盖介绍区域，不占布局空间。 */
+.introduce-decoration {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
     pointer-events: none;
+    z-index: -1;
+}
+.introduce-glow {
+    position: absolute;
+    width: 70%;
+    height: 75%;
+    border-radius: 50%;
+    animation: introduce-glow-drift 20s ease-in-out infinite alternate;
+}
+.introduce-glow-blue {
+    left: -20%;
+    top: -18%;
+    background: radial-gradient(ellipse, rgba(172, 219, 255, 0.32), transparent 68%);
+}
+.introduce-glow-violet {
+    right: -22%;
+    bottom: -18%;
+    background: radial-gradient(ellipse, rgba(255, 214, 233, 0.4), transparent 68%);
+    animation-delay: -10s;
+}
+.introduce-star {
+    position: absolute;
+    color: #e3f1ff;
+    opacity: 0.3;
+    filter: drop-shadow(0 0 5px rgba(204, 227, 255, 0.6));
+    animation: introduce-star-shimmer 5s ease-in-out infinite;
+}
+.introduce > h1::after {
+    content: "";
+    display: block;
+    width: 72%;
+    height: 1px;
+    margin: 12px auto 0;
+    background: linear-gradient(90deg, transparent, rgba(224, 242, 255, 0.7), transparent);
+    box-shadow: 0 0 8px rgba(187, 217, 255, 0.3);
+}
+/* 在原有字号上区分主次，不改变位置和队列节奏。 */
+.introduce-lyric-text-center {
+    font-size: 1.08em;
+    color: #eff8ff;
+    text-shadow: 0 0 12px rgba(187, 220, 255, 0.38), 4px 7px 8px rgba(24, 39, 65, 0.4);
+}
+.introduce-lyric-text-top {
+    font-size: 0.92em;
+    color: rgba(224, 242, 255, 0.68);
+}
+.introduce-lyric-text-bottom {
+    font-size: 0.96em;
+    color: rgba(224, 242, 255, 0.84);
+}
+@keyframes introduce-glow-drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(18px, 12px); }
+}
+@keyframes introduce-star-shimmer {
+    0%, 100% { opacity: 0.2; transform: scale(0.85); }
+    50% { opacity: 0.65; transform: scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .introduce-glow,
+    .introduce-star {
+        animation: none;
+    }
 }

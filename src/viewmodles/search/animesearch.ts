@@ -1,4 +1,4 @@
-import type { Anime } from "@/models/search";
+import type { Anime, AnimeTitle, LyricsArtist } from "@/models/search";
 import { animesearchtemplate, __animeSearchtemplate } from "@/models/search";
 import miku from "@/assets/images/miku.jpg";
 import type { SearchModel } from "../search";
@@ -98,13 +98,21 @@ export class AnimeSearchModel {
       return miku;
     }
   }
-  public static async getTitle(cls: typeof SearchModel): Promise<string> {
+  public static async getArtistName(cls: typeof SearchModel): Promise<LyricsArtist> {
+        const currentSearch = cls.getCurrentSearch();
+    if (currentSearch["searchtype"] != "animename") {
+      throw new Error("searchtype is not animename");
+    }
+    const data = await currentSearch.anime;
+    return data[AnimeSearchModel.musicData.animeIndex].animethemes[AnimeSearchModel.musicData.musicIndex].song.performances[0].artist.name;
+  }
+  public static async getTitle(cls: typeof SearchModel): Promise<AnimeTitle> {
     const currentSearch = cls.getCurrentSearch();
     if (currentSearch["searchtype"] != "animename") {
       throw new Error("searchtype is not animename");
     }
     const data = await currentSearch.anime;
-    return data[AnimeSearchModel.musicData.animeIndex].animethemes[AnimeSearchModel.musicData.musicIndex].song.title.romaji;
+    return data[AnimeSearchModel.musicData.animeIndex].animethemes[AnimeSearchModel.musicData.musicIndex].song.title;
   }
   public static changeAudioUrl(direction:-1|1) {
     const state = AnimeSearchModel.musicData;
